@@ -25,7 +25,6 @@ public class MainActivity extends AppCompatActivity {
             String startText = startInput.getText().toString();
             String stepText = stepInput.getText().toString();
 
-            // make sure the user typed both numbers
             if (startText.isEmpty() || stepText.isEmpty()) {
                 Toast.makeText(MainActivity.this, "Please fill in both numbers", Toast.LENGTH_SHORT).show();
                 return;
@@ -39,7 +38,6 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            // turn the selected radio button into the base number (2, 10 or 16)
             int base;
             int checkedId = baseGroup.getCheckedRadioButtonId();
             if (checkedId == R.id.radioBinary) {
@@ -50,7 +48,6 @@ public class MainActivity extends AppCompatActivity {
                 base = 10;
             }
 
-            // send everything to the second activity
             Intent intent = new Intent(MainActivity.this, SecondActivity.class);
             intent.putExtra("start", start);
             intent.putExtra("step", step);
